@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
+import Navbar from "@/components/Navbar/Navbar";
+import Image from "next/image";
+import Footer from "@/components/Footer/Footer";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const inter = Inter({
   subsets: ["latin"],
 });
 
@@ -24,10 +21,20 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <body className={`${inter.className} overflow-x-hidden relative`}>
+        <Navbar />
+        <div className="absolute top-0 -translate-1/3 left-0 ">
+          <Image
+            className=""
+            src="/images/KV/bgBlur.png"
+            alt="Hero image"
+            width={634}
+            height={634}
+            priority
+          />
+        </div>
         {children}
+        <Footer />
       </body>
     </html>
   );
